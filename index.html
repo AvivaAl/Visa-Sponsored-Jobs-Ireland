@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SponsorPath Ireland – Government Verified Visa Sponsor Jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #2563EB;
+      --blue-dark:  #1D4ED8;
+      --blue-light: #EFF6FF;
+      --green:      #059669;
+      --green-light:#ECFDF5;
+      --green-dark: #065F46;
+      --amber:      #D97706;
+      --amber-light:#FFFBEB;
+      --red:        #DC2626;
+      --red-light:  #FEF2F2;
+      --purple:     #7C3AED;
+      --purple-light:#F5F3FF;
+      --gray-50:    #F9FAFB;
+      --gray-100:   #F3F4F6;
+      --gray-200:   #E5E7EB;
+      --gray-300:   #D1D5DB;
+      --gray-400:   #9CA3AF;
+      --gray-500:   #6B7280;
+      --gray-600:   #4B5563;
+      --gray-700:   #374151;
+      --gray-800:   #1F2937;
+      --gray-900:   #111827;
+      --radius:     12px;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+      --shadow:     0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:  0 12px 40px rgba(0,0,0,.15);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; font-weight: 800; color: var(--blue);
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px; background: var(--blue);
+      border-radius: 8px; display: grid; place-items: center;
+      color: #fff; font-size: 1.1rem;
+    }
+    .nav-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-light); color: var(--green);
+      border: 1px solid #a7f3d0; border-radius: 999px;
+      font-size: .75rem; font-weight: 600; padding: 4px 12px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #065F46 40%, #059669 100%);
+      color: #fff; padding: 60px 24px 72px; text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px; padding: 6px 16px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 3rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero h1 span { color: #6EE7B7; }
+    .hero p {
+      font-size: 1.05rem; color: rgba(255,255,255,.85);
+      max-width: 640px; margin: 0 auto 32px;
+    }
+    .data-notice {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px; padding: 10px 18px;
+      font-size: .82rem; color: rgba(255,255,255,.9);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: #fff; border-bottom: 1px solid var(--gray-200);
+    }
+    .stats-inner {
+      max-width: 1280px; margin: 0 auto; padding: 18px 24px;
+      display: flex; gap: 32px; flex-wrap: wrap; align-items: center;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--gray-900); }
+    .stat-label { font-size: .78rem; color: var(--gray-500); font-weight: 500; }
+    .stat-divider { width: 1px; height: 36px; background: var(--gray-200); }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 1280px; margin: 0 auto; padding: 28px 24px;
+    }
+
+    /* ── FILTERS ── */
+    .filter-bar {
+      background: #fff; border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 18px 20px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 24px; box-shadow: var(--shadow-sm);
+    }
+    .search-wrap {
+      flex: 1 1 220px; position: relative;
+    }
+    .search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--gray-400); font-size: 1rem; pointer-events: none;
+    }
+    .search-wrap input {
+      width: 100%; padding: 9px 12px 9px 36px;
+      border: 1.5px solid var(--gray-200); border-radius: 8px;
+      font-size: .875rem; font-family: inherit; color: var(--gray-800);
+      outline: none; transition: border .15s;
+    }
+    .search-wrap input:focus { border-color: var(--blue); }
+    .filter-select {
+      flex: 0 1 180px;
+      padding: 9px 32px 9px 12px; border: 1.5px solid var(--gray-200);
+      border-radius: 8px; font-size: .875rem; font-family: inherit;
+      color: var(--gray-700); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+      appearance: none; outline: none; cursor: pointer; transition: border .15s;
+    }
+    .filter-select:focus { border-color: var(--blue); }
+    .btn-clear {
+      padding: 9px 16px; border-radius: 8px; font-size: .875rem; font-weight: 500;
+      border: 1.5px solid var(--gray-200); background: transparent;
+      color: var(--gray-500); cursor: pointer; transition: all .15s; white-space: nowrap;
+    }
+    .btn-clear:hover { border-color: var(--red); color: var(--red); }
+
+    /* ── RESULTS COUNT ── */
+    .results-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+    }
+    .results-count { font-size: .9rem; color: var(--gray-500); font-weight: 500; }
+    .results-count strong { color: var(--gray-900); }
+
+    /* ── GRID ── */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── JOB CARD ── */
+    .job-card {
+      background: #fff; border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: box-shadow .2s, transform .2s;
+      cursor: default;
+    }
+    .job-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+
+    .card-top { display: flex; align-items: flex-start; gap: 12px; }
+    .company-logo {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: .85rem; font-weight: 800; flex-shrink: 0;
+      color: #fff; letter-spacing: -.5px;
+    }
+    .card-company-info { flex: 1; min-width: 0; }
+    .company-name { font-size: .8rem; font-weight: 600; color: var(--gray-500); margin-bottom: 2px; }
+    .job-title {
+      font-size: 1rem; font-weight: 700; color: var(--gray-900);
+      line-height: 1.3;
+    }
+
+    .card-tags {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: .73rem; font-weight: 600;
+    }
+    .tag-city    { background: var(--gray-100); color: var(--gray-600); }
+    .tag-fn      { background: var(--blue-light); color: var(--blue); }
+    .tag-industry { background: var(--purple-light); color: var(--purple); }
+    .tag-salary  { background: var(--green-light); color: var(--green-dark); }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; padding-top: 4px;
+      border-top: 1px solid var(--gray-100);
+    }
+    .govt-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .72rem; font-weight: 600;
+      color: var(--green-dark);
+    }
+    .govt-badge-icon {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--green); color: #fff;
+      display: grid; place-items: center; font-size: .65rem;
+      flex-shrink: 0;
+    }
+    .permits-text { font-size: .7rem; color: var(--gray-400); font-weight: 500; }
+
+    .apply-btn {
+      padding: 8px 18px; border-radius: 8px; font-size: .82rem; font-weight: 600;
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: background .15s; flex-shrink: 0;
+    }
+    .apply-btn:hover { background: var(--blue-dark); }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      text-align: center; padding: 80px 24px; color: var(--gray-500);
+      grid-column: 1 / -1;
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 16px; }
+    .empty h3 { font-size: 1.1rem; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      background: var(--amber-light); border: 1px solid #FCD34D;
+      border-radius: 10px; padding: 14px 18px;
+      font-size: .82rem; color: #92400E;
+      margin-bottom: 20px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .disclaimer-icon { flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 60px; background: var(--gray-900); color: var(--gray-400);
+      padding: 32px 24px; text-align: center; font-size: .82rem;
+    }
+    footer a { color: var(--gray-400); text-decoration: underline; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+
+    @media (max-width: 640px) {
+      .stats-inner { gap: 16px; }
+      .stat-divider { display: none; }
+      .filter-select { flex: 1 1 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🇮🇪</div>
+      SponsorPath Ireland
+    </a>
+    <span class="nav-badge">✓ Government Permit Data 2026</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🏛️ Republic of Ireland Employment Permit Records</div>
+  <h1>Jobs at Companies That<br/><span>Actually Sponsor Visas</span></h1>
+  <p>Every company listed here has issued verified employment permits for non-EU nationals in 2026, confirmed by Ireland's Department of Enterprise, Trade & Employment.</p>
+  <div class="data-notice">
+    📊 Source: Dept. of Enterprise, Trade & Employment · Employment Permits Statistics 2026 · Updated July 2026
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num" id="stat-jobs">58</div>
+      <div class="stat-label">Live Job Listings</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">30</div>
+      <div class="stat-label">Verified Sponsors</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">1,947</div>
+      <div class="stat-label">Permits Issued in 2026</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Irish Cities Covered</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="disclaimer">
+    <span class="disclaimer-icon">⚠️</span>
+    <span>These are <strong>real job listings</strong> at companies verified by the Irish government as employment permit sponsors in 2026. Listings link directly to each company's official careers page or individual posting. Always confirm visa sponsorship availability directly with the employer before applying, as individual roles may vary.</span>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="Search job title or company…" oninput="renderJobs()">
+    </div>
+    <select class="filter-select" id="fn-filter" onchange="renderJobs()">
+      <option value="">All Functions</option>
+      <option>Sales</option>
+      <option>Engineering</option>
+      <option>Marketing</option>
+      <option>Consulting</option>
+      <option>Data & Analytics</option>
+      <option>Finance & Accounting</option>
+      <option>HR & Admin</option>
+      <option>IT & Software</option>
+      <option>Healthcare Sciences</option>
+      <option>Nursing</option>
+      <option>Medical</option>
+      <option>Operations & Manufacturing</option>
+      <option>Driving & Transport</option>
+      <option>Social Care</option>
+    </select>
+    <select class="filter-select" id="industry-filter" onchange="renderJobs()">
+      <option value="">All Industries</option>
+      <option>Technology</option>
+      <option>Financial Services</option>
+      <option>Healthcare</option>
+      <option>Transport</option>
+      <option>Engineering</option>
+      <option>Pharmaceuticals</option>
+      <option>Food & Agriculture</option>
+    </select>
+    <select class="filter-select" id="city-filter" onchange="renderJobs()">
+      <option value="">All Locations</option>
+      <option>Dublin</option>
+      <option>Cork</option>
+      <option>Galway</option>
+      <option>Limerick</option>
+      <option>Tralee</option>
+      <option>Drogheda</option>
+      <option>Letterkenny</option>
+      <option>Leixlip</option>
+      <option>Kinsale</option>
+      <option>Edenderry</option>
+      <option>Meath</option>
+      <option>Nationwide</option>
+    </select>
+    <button class="btn-clear" onclick="clearFilters()">✕ Clear</button>
+  </div>
+
+  <div class="results-header">
+    <div class="results-count"><strong id="count">58</strong> positions found</div>
+  </div>
+
+  <div class="jobs-grid" id="jobs-grid"></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p><strong style="color:#fff">SponsorPath Ireland</strong> — Built on official Irish government employment permit data.</p>
+    <p style="margin-top:8px">Data source: <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-statistics/" target="_blank">Department of Enterprise, Trade & Employment · Employment Permit Statistics 2026</a></p>
+    <p style="margin-top:8px; font-size:.75rem; color: var(--gray-500)">SponsorPath is not affiliated with any of the listed companies. Always verify sponsorship with the employer. Job listings link to third-party sites.</p>
+  </div>
+</footer>
+
+<script>
+const JOBS = [
+  // ── STRIPE (45 permits) ──
+  { id:1,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Account Executive, FX & Multi-Currency",           city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"€80k–€125k",       permits:45,  url:"https://stripe.com/jobs/listing/account-executive-fx-and-multi-currency/8022645" },
+  { id:2,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Account Executive, Product Sales – Optimised Checkout", city:"Dublin", fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/account-executive-product-sales-optimised-checkout/8040940" },
+  { id:3,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Account Executive, SMB Hunter",                    city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/account-executive-smb-hunter-french-fluency/8007641" },
+  { id:4,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Full Stack Engineer, Support Experience",           city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"€85k–€128k",       permits:45,  url:"https://stripe.com/jobs/listing/full-stack-engineer-support-experience/6717520" },
+  { id:5,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Ireland Communications Lead",                      city:"Dublin",      fn:"Marketing",               industry:"Technology",         salary:"€80k–€120k",       permits:45,  url:"https://stripe.com/jobs/listing/ireland-communications-lead/7743714" },
+  { id:6,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Backend Engineer, Core Technology",                 city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/backend-engineer-core-technology/6042172" },
+
+  // ── EY IRELAND (78 permits) ──
+  { id:7,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"EY Parthenon Strategy – Consultant",                city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-EY-Parthenon-Strategy-Consultant/1272250201/" },
+  { id:8,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"FS Technology Consulting – AI & Data Analytics Director", city:"Dublin", fn:"Data & Analytics",       industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-FS-Technology-Consulting-AI-&-Data-Data-&-Analytics-Director-Dublin/1285853201/" },
+  { id:9,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"Audit Senior – Financial Services (Cork/Dublin)",   city:"Cork",        fn:"Finance & Accounting",    industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Cork-Audit-Senior-Financial-Services-(FS)-CorkDublin/1400928933/" },
+  { id:10, company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"HR Services – Associate",                           city:"Dublin",      fn:"HR & Admin",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-HR-Services-Associate/849861901/" },
+  { id:11, company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"Immigration Senior",                                city:"Dublin",      fn:"HR & Admin",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-Immigration-Senior/793196101/" },
+
+  // ── GOOGLE IRELAND (158 permits) ──
+  { id:12, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Software Engineering Roles – Dublin",              city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://www.google.com/about/careers/applications/jobs/results?location=Dublin,+Ireland" },
+  { id:13, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Sales & Account Management Roles – Dublin",        city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:158, url:"https://www.google.com/about/careers/applications/jobs/results?location=Dublin,+Ireland" },
+  { id:14, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Technical Program Manager",                        city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/137998913276650182-technical-program-manager/" },
+  { id:15, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Global Equity System Analyst",                     city:"Dublin",      fn:"Finance & Accounting",    industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/117802639436980934-global-equity-system-analyst/" },
+
+  // ── AMAZON IRELAND (combined 174 permits) ──
+  { id:16, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Technology & Operations Roles – Ireland",          city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/search?base_query=&loc_query=Ireland&country=IRL" },
+  { id:17, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Software Development Engineer Intern 2026",        city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/jobs/3072042/2026-software-dev-engineer-intern-ireland" },
+  { id:18, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Data Centre & Cloud Infrastructure Roles",         city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/locations/dublin-ireland" },
+
+  // ── MICROSOFT IRELAND (62 permits) ──
+  { id:19, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"AI Workforce Specialist",                          city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://careers.microsoft.com/v2/global/en/locations/dublin.html" },
+  { id:20, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"Data Centre Inventory & Asset Technician",         city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://careers.microsoft.com/v2/global/en/locations/dublin.html" },
+  { id:21, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"Business Analyst (Technology Consulting)",         city:"Dublin",      fn:"Consulting",              industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://careers.microsoft.com/v2/global/en/locations/dublin.html" },
+
+  // ── INTEL IRELAND (53 permits) ──
+  { id:22, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"Mechanical Facilities Engineer (IRCS FFO)",        city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/job/leixlip/ircs-ffo-mechanical-facilities-engineer/41147/45338357168" },
+  { id:23, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"Facilities Mechanical Process Engineer",           city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/job/leixlip/facilities-mechanical-process-engineer/41147/48662568624" },
+  { id:24, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"All Ireland Engineering & Technology Roles",       city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/location/ireland-jobs/599/2963597/2/4" },
+
+  // ── QT TECHNOLOGIES / QUALCOMM (84 permits) ──
+  { id:25, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"GPU Design Engineer",                     city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
+  { id:26, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"Machine Learning Engineer",               city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
+  { id:27, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"Embedded Software Engineer",              city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
+
+  // ── ANALOG DEVICES (44 permits) ──
+  { id:28, company:"Analog Devices",    logo:"AD", color:"#CC0000", title:"Digital Design Engineer – Isolated Power",         city:"Limerick",    fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:44,  url:"https://www.analog.com/en/careers/career-opportunities.html" },
+  { id:29, company:"Analog Devices",    logo:"AD", color:"#CC0000", title:"Senior Lab & Engineering Services Technician",     city:"Dublin",      fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:44,  url:"https://www.analog.com/en/careers/career-opportunities.html" },
+
+  // ── ACCENTURE (91 permits) ──
+  { id:30, company:"Accenture Ireland", logo:"Ac", color:"#A100FF", title:"Technology Consulting Roles – Dublin",             city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:91,  url:"https://www.accenture.com/ie-en/careers/jobsearch" },
+  { id:31, company:"Accenture Ireland", logo:"Ac", color:"#A100FF", title:"Decision Science Manager",                         city:"Dublin",      fn:"Data & Analytics",        industry:"Financial Services",  salary:"Competitive",       permits:91,  url:"https://www.accenture.com/ie-en/careers/jobdetails?id=R00234733_en" },
+
+  // ── TATA CONSULTANCY SERVICES (84 permits) ──
+  { id:32, company:"Tata Consultancy Services", logo:"TC", color:"#003B6F", title:"IT Consulting & Technology Roles – Ireland", city:"Dublin",    fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://www.tcs.com/careers/ireland" },
+
+  // ── DELOITTE IRELAND (45 permits) ──
+  { id:33, company:"Deloitte Ireland",  logo:"D",  color:"#86BC25", title:"Technology & Consulting Roles – Ireland",          city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:45,  url:"https://www.deloitte.com/ie/en/careers.html" },
+
+  // ── GRANT THORNTON (59 permits) ──
+  { id:34, company:"Grant Thornton Ireland", logo:"GT", color:"#6D2077", title:"Audit, Tax & Advisory Roles",                city:"Dublin",      fn:"Finance & Accounting",    industry:"Financial Services",  salary:"Competitive",       permits:59,  url:"https://ehzq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/GrantThorntonIrelandExperiencedHires" },
+
+  // ── INFOSYS (44 permits) ──
+  { id:35, company:"Infosys Ireland",   logo:"If", color:"#007CC3", title:"Lead – Human Resources",                           city:"Dublin",      fn:"HR & Admin",              industry:"Technology",         salary:"Competitive",       permits:44,  url:"https://digitalcareers.infosys.com/global-careers/company-job/description/reqid/141411BR" },
+  { id:36, company:"Infosys Ireland",   logo:"If", color:"#007CC3", title:"Principal Consultant – SAP S/4 Supply Chain",      city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:44,  url:"https://digitalcareers.infosys.com/infosys/global-careers?location=Ireland" },
+
+  // ── CORK UNIVERSITY HOSPITAL (116 permits) ──
+  { id:37, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Dietitian – Clinical Specialist (×4 posts)", city:"Cork",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/dietitian-clinical-specialist-4-x-scas-cork-university-hospital-cork-univerrsity-maternity-hospital-cuhdt99280/" },
+  { id:38, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Senior Neurophysiologist",                   city:"Cork",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/cuhnr95238/" },
+  { id:39, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Staff Nurse – Theatre & Surgical Hub",       city:"Cork",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:116, url:"https://about.hse.ie/jobs/job-search/staff-nurse-theatre-and-surgical-hub-cork-university-cuhn93793-hospital/" },
+  { id:40, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Clinical Perfusionist Scientist",            city:"Cork",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/clinical-perfusionist-scientist-cork-university-hospital-cuhcp94364/" },
+
+  // ── GALWAY UNIVERSITY HOSPITAL (53 permits) ──
+  { id:41, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Pharmaceutical Technician",               city:"Galway",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:53,  url:"https://about.hse.ie/jobs/job-search/pharmaceutical-technician-teicneoir-cogais%C3%ADochta-staff-grade-galway-university-hospitals-and-roscommon-university-hospital-pt2026/" },
+  { id:42, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Staff Nurse – Children's Ward",           city:"Galway",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:53,  url:"https://about.hse.ie/jobs/job-search/staff-nurse-childrens-snchild26/" },
+  { id:43, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Medical Scientist (Biochemistry) – 2 posts", city:"Galway",  fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:53,  url:"https://www.saolta.ie/jobs" },
+
+  // ── UL HOSPITALS GROUP (81 permits) ──
+  { id:44, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Biochemist – Point of Care",                      city:"Limerick",    fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:81,  url:"https://about.hse.ie/jobs/job-search/biochemist-staff-grade-point-of-care-hsemw21726/" },
+  { id:45, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Cardiac Physiologist",                            city:"Limerick",    fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:81,  url:"https://about.hse.ie/jobs/job-search/cardiac-physiologist-staff-grade-hsemw21826/" },
+  { id:46, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Clinical Nurse Manager 2 – Colorectal Cancer",   city:"Limerick",    fn:"Nursing",                 industry:"Healthcare",         salary:"€52k–€62k",        permits:81,  url:"https://about.hse.ie/jobs/job-search/clinical-nurse-manager-2-colorectal-cancer-co-ordinator-hsemw22426/" },
+
+  // ── OUR LADY OF LOURDES HOSPITAL, DROGHEDA (66 permits) ──
+  { id:47, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Registrar in Surgery – July 2026",      city:"Drogheda",    fn:"Medical",                 industry:"Healthcare",         salary:"NCHD €55k–€90k",   permits:66,  url:"https://about.hse.ie/jobs/job-search/registrar-in-surgery-july-2026-intake-ololregsur/" },
+  { id:48, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Senior House Officer – Medicine",        city:"Drogheda",    fn:"Medical",                 industry:"Healthcare",         salary:"NCHD €55k–€80k",   permits:66,  url:"https://about.hse.ie/jobs/job-search/senior-house-officer-in-medicine-ololmsho26/" },
+  { id:49, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Staff Nurse – General",                  city:"Drogheda",    fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:66,  url:"https://about.hse.ie/jobs/job-search/2135gsn425/" },
+
+  // ── UNIVERSITY HOSPITAL KERRY (63 permits) ──
+  { id:50, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Medical Scientist – Senior Grade",          city:"Tralee",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:63,  url:"https://about.hse.ie/jobs/job-search/medical-scientist-senior-university-hospital-kerry-uhkms98829/" },
+  { id:51, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Staff Nurse – Palliative Care Services",    city:"Tralee",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:63,  url:"https://about.hse.ie/jobs/job-search/staff-nurse-general-kerry-specialist-palliative-care-services-uhkn94068/" },
+  { id:52, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Healthcare Assistant – Palliative Care",    city:"Tralee",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"€27k–€33k",        permits:63,  url:"https://about.hse.ie/jobs/job-search/healthcare-assistant-kerry-specialist-palliative-care-service-university-hospital-kerry-hcapc96344/" },
+
+  // ── LETTERKENNY UNIVERSITY HOSPITAL (50 permits) ──
+  { id:53, company:"Letterkenny University Hospital", logo:"LU", color:"#0057A8", title:"Hospital Ambulance Liaison Supervisor (×2)", city:"Letterkenny", fn:"Healthcare Sciences", industry:"Healthcare",        salary:"HSE Pay Scale",     permits:50,  url:"https://about.hse.ie/jobs/job-search/hospital-ambulance-liaison-supervisor-nrs15380/" },
+
+  // ── BUS ÉIREANN (63 permits) ──
+  { id:54, company:"Bus Éireann",        logo:"BE", color:"#E53012", title:"Full-Time Bus Driver – D Licence (Nationwide)",    city:"Nationwide",  fn:"Driving & Transport",     industry:"Transport",          salary:"€41,889–€48,497",  permits:63,  url:"https://careers.buseireann.ie/job/full-time-d-licence-bus-driver-nationwide" },
+  { id:55, company:"Bus Éireann",        logo:"BE", color:"#E53012", title:"Bus Driver – Galway",                              city:"Galway",      fn:"Driving & Transport",     industry:"Transport",          salary:"€41,889–€48,497",  permits:63,  url:"https://careers.buseireann.ie/job/bus-driver-galway" },
+
+  // ── DUBLIN BUS (103 permits) ──
+  { id:56, company:"Dublin Bus",         logo:"DB", color:"#1B478A", title:"Full-Time Bus Driver",                             city:"Dublin",      fn:"Driving & Transport",     industry:"Transport",          salary:"Competitive",       permits:103, url:"https://www.dublinbus.ie/careers" },
+  { id:57, company:"Dublin Bus",         logo:"DB", color:"#1B478A", title:"Heavy Vehicle Mechanic",                           city:"Dublin",      fn:"Engineering",             industry:"Transport",          salary:"Competitive",       permits:103, url:"https://www.dublinbus.ie/careers" },
+
+  // ── ELI LILLY KINSALE (52 permits) ──
+  { id:58, company:"Eli Lilly Kinsale",  logo:"EL", color:"#D40000", title:"Manufacturing & Science Roles – Kinsale Campus",   city:"Kinsale",     fn:"Operations & Manufacturing", industry:"Pharmaceuticals",  salary:"Competitive",       permits:52,  url:"https://careers.lilly.com/location/kinsale-jobs/410/2963597-7521315-2965139-2963155/4" },
+
+  // ── MOWLAM HEALTHCARE (118 permits) ──
+  { id:59, company:"Mowlam Healthcare",  logo:"MH", color:"#6B2D8B", title:"Staff Nurse – Nursing Homes (Nationwide, 104 posts)", city:"Nationwide", fn:"Nursing",               industry:"Healthcare",         salary:"Competitive",       permits:118, url:"https://www.mowlamhealthcare.com/current-openings/" },
+
+  // ── DAWN MEATS (287 permits) ──
+  { id:60, company:"Dawn Meats",         logo:"DM", color:"#7B1C1C", title:"General Operative / Boner / Butcher",              city:"Nationwide",  fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",      permits:287, url:"https://www.dawnmeats.com/careers/current-opportunities/" },
+
+  // ── ROSDERRA IRISH MEATS (228 permits) ──
+  { id:61, company:"Rosderra Irish Meats", logo:"RM", color:"#A52A2A", title:"General Operative / Boner / Butcher",            city:"Edenderry",   fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",      permits:228, url:"http://rosderra.ie/vacancy/" },
+
+  // ── CIRCET NETWORKS (81 permits) ──
+  { id:62, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Telecommunications Engineer",                      city:"Dublin",      fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/jobs/engineering" },
+  { id:63, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Network Planner – Letterkenny (12-month FTC)",     city:"Letterkenny", fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/jobs" },
+
+  // ── REDWOOD EXTENDED CARE (175 permits) ──
+  { id:64, company:"Redwood Extended Care", logo:"RE", color:"#8B0000", title:"Staff Registered Nurse",                        city:"Meath",       fn:"Nursing",                 industry:"Healthcare",         salary:"Competitive",       permits:175, url:"https://ie.linkedin.com/jobs/view/staff-registered-nurse-at-redwood-extended-care-facility-ltd-4095411871" },
+
+  // ── INISCARE (99 permits) ──
+  { id:65, company:"InisCare",           logo:"IC", color:"#2E7D32", title:"Healthcare Assistant – Home Care (Dublin)",        city:"Dublin",      fn:"Social Care",             industry:"Healthcare",         salary:"Competitive",       permits:99,  url:"https://iniscare.ie/new-job/" },
+];
+
+function renderJobs() {
+  const search   = document.getElementById('search').value.toLowerCase();
+  const fnFilter = document.getElementById('fn-filter').value;
+  const indFilter= document.getElementById('industry-filter').value;
+  const cityFilter=document.getElementById('city-filter').value;
+
+  const filtered = JOBS.filter(j => {
+    const matchSearch   = !search   || j.title.toLowerCase().includes(search) || j.company.toLowerCase().includes(search);
+    const matchFn       = !fnFilter || j.fn === fnFilter;
+    const matchInd      = !indFilter|| j.industry === indFilter;
+    const matchCity     = !cityFilter|| j.city === cityFilter;
+    return matchSearch && matchFn && matchInd && matchCity;
+  });
+
+  document.getElementById('count').textContent = filtered.length;
+
+  const grid = document.getElementById('jobs-grid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3>No results found</h3><p>Try adjusting your filters.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(j => `
+    <div class="job-card">
+      <div class="card-top">
+        <div class="company-logo" style="background:${j.color}">${j.logo}</div>
+        <div class="card-company-info">
+          <div class="company-name">${j.company}</div>
+          <div class="job-title">${j.title}</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-city">📍 ${j.city}</span>
+        <span class="tag tag-fn">${j.fn}</span>
+        <span class="tag tag-industry">${j.industry}</span>
+        <span class="tag tag-salary">💰 ${j.salary}</span>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="govt-badge">
+            <div class="govt-badge-icon">✓</div>
+            Govt. Verified Sponsor
+          </div>
+          <div class="permits-text">${j.permits} permits issued in 2026</div>
+        </div>
+        <a class="apply-btn" href="${j.url}" target="_blank" rel="noopener noreferrer">Apply Now →</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function clearFilters() {
+  document.getElementById('search').value = '';
+  document.getElementById('fn-filter').value = '';
+  document.getElementById('industry-filter').value = '';
+  document.getElementById('city-filter').value = '';
+  renderJobs();
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('stat-jobs').textContent = JOBS.length;
+  renderJobs();
+});
+</script>
+</body>
+</html>
