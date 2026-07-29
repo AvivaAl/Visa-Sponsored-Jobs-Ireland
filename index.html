@@ -346,6 +346,7 @@
       <option>Operations & Manufacturing</option>
       <option>Driving & Transport</option>
       <option>Social Care</option>
+      <option>Security & Safety</option>
     </select>
     <select class="filter-select" id="industry-filter" onchange="renderJobs()">
       <option value="">All Industries</option>
@@ -356,6 +357,7 @@
       <option>Engineering</option>
       <option>Pharmaceuticals</option>
       <option>Food & Agriculture</option>
+      <option>Security</option>
     </select>
     <select class="filter-select" id="city-filter" onchange="renderJobs()">
       <option value="">All Locations</option>
@@ -370,6 +372,8 @@
       <option>Kinsale</option>
       <option>Edenderry</option>
       <option>Meath</option>
+      <option>Waterford</option>
+      <option>Wexford</option>
       <option>Nationwide</option>
     </select>
     <button class="btn-clear" onclick="clearFilters()">✕ Clear</button>
@@ -395,125 +399,152 @@
 <script>
 const JOBS = [
   // ── STRIPE (45 permits) ──
-  { id:1,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Account Executive, FX & Multi-Currency",           city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"€80k–€125k",       permits:45,  url:"https://stripe.com/jobs/listing/account-executive-fx-and-multi-currency/8022645" },
-  { id:2,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Account Executive, Product Sales – Optimised Checkout", city:"Dublin", fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/account-executive-product-sales-optimised-checkout/8040940" },
-  { id:3,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Account Executive, SMB Hunter",                    city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/account-executive-smb-hunter-french-fluency/8007641" },
-  { id:4,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Full Stack Engineer, Support Experience",           city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"€85k–€128k",       permits:45,  url:"https://stripe.com/jobs/listing/full-stack-engineer-support-experience/6717520" },
-  { id:5,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Ireland Communications Lead",                      city:"Dublin",      fn:"Marketing",               industry:"Technology",         salary:"€80k–€120k",       permits:45,  url:"https://stripe.com/jobs/listing/ireland-communications-lead/7743714" },
-  { id:6,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Backend Engineer, Core Technology",                 city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/backend-engineer-core-technology/6042172" },
+  { id:1,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Technical Account Manager",                       city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/technical-account-manager/6613516" },
+  { id:2,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"User Experience Assurance Engineer",               city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/user-experience-assurance-engineer/6088250" },
+  { id:3,  company:"Stripe Technology", logo:"S",  color:"#635BFF", title:"Software Engineer, New Grad",                      city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:45,  url:"https://stripe.com/jobs/listing/software-engineer-new-grad-developer-end-user-experience-platform/7991718" },
 
-  // ── EY IRELAND (78 permits) ──
-  { id:7,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"EY Parthenon Strategy – Consultant",                city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-EY-Parthenon-Strategy-Consultant/1272250201/" },
-  { id:8,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"FS Technology Consulting – AI & Data Analytics Director", city:"Dublin", fn:"Data & Analytics",       industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-FS-Technology-Consulting-AI-&-Data-Data-&-Analytics-Director-Dublin/1285853201/" },
-  { id:9,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"Audit Senior – Financial Services (Cork/Dublin)",   city:"Cork",        fn:"Finance & Accounting",    industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Cork-Audit-Senior-Financial-Services-(FS)-CorkDublin/1400928933/" },
-  { id:10, company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"HR Services – Associate",                           city:"Dublin",      fn:"HR & Admin",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-HR-Services-Associate/849861901/" },
-  { id:11, company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"Immigration Senior",                                city:"Dublin",      fn:"HR & Admin",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-Immigration-Senior/793196101/" },
+  // ── EY IRELAND (78 permits) – visa sponsorship confirmed on each listing ──
+  { id:4,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"FS Technology Consulting – Business Analyst, Banking & Credit", city:"Dublin", fn:"Consulting",        industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-FS-Technology-Consulting-Business-Analyst-Banking-and-Credit-Senior-Consultant-Dublin/1410808633/" },
+  { id:5,  company:"EY Ireland",        logo:"EY", color:"#1A1A1A", title:"FS Technology Consulting – Tech Strategy Consultant",      city:"Dublin",  fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:78,  url:"https://careers.ey.com/ey/job/Dublin-2-FS-Technology-Consulting-Tech-Strategy-Consultant-ManagerSenior-ManagerDirector-Dublin/1413745433/" },
 
   // ── GOOGLE IRELAND (158 permits) ──
-  { id:12, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Software Engineering Roles – Dublin",              city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://www.google.com/about/careers/applications/jobs/results?location=Dublin,+Ireland" },
-  { id:13, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Sales & Account Management Roles – Dublin",        city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:158, url:"https://www.google.com/about/careers/applications/jobs/results?location=Dublin,+Ireland" },
-  { id:14, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Technical Program Manager",                        city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/137998913276650182-technical-program-manager/" },
-  { id:15, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Global Equity System Analyst",                     city:"Dublin",      fn:"Finance & Accounting",    industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/117802639436980934-global-equity-system-analyst/" },
+  { id:6,  company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Software Engineer – AI Evaluations",               city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/138668201788482246-software-engineer/" },
+  { id:7,  company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Software Engineer – AI Quality & Benchmarks",      city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/136468491338162886-software-engineer/" },
+  { id:8,  company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Senior Customer Solutions Engineer, Compute",      city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/114199092887724742-senior-customer-solutions-engineer/" },
+  { id:9,  company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Global Equity System Analyst",                     city:"Dublin",      fn:"Finance & Accounting",    industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/117802639436980934-global-equity-system-analyst/" },
+  { id:10, company:"Google Ireland",    logo:"G",  color:"#4285F4", title:"Sales & Account Management Roles",                 city:"Dublin",      fn:"Sales",                   industry:"Technology",         salary:"Competitive",       permits:158, url:"https://careers.google.com/jobs/results/?company=Google&company=YouTube&location=Dublin%2C+Ireland" },
 
   // ── AMAZON IRELAND (combined 174 permits) ──
-  { id:16, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Technology & Operations Roles – Ireland",          city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/search?base_query=&loc_query=Ireland&country=IRL" },
-  { id:17, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Software Development Engineer Intern 2026",        city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/jobs/3072042/2026-software-dev-engineer-intern-ireland" },
-  { id:18, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Data Centre & Cloud Infrastructure Roles",         city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/locations/dublin-ireland" },
+  { id:11, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Technology & Operations Roles – Ireland",          city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/search?base_query=&loc_query=Ireland&country=IRL" },
+  { id:12, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Software Development Engineer Intern 2026",        city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/jobs/3072042/2026-software-dev-engineer-intern-ireland" },
+  { id:13, company:"Amazon Ireland",    logo:"A",  color:"#FF9900", title:"Data Centre & Cloud Infrastructure Roles",         city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:174, url:"https://www.amazon.jobs/en/locations/dublin-ireland" },
 
   // ── MICROSOFT IRELAND (62 permits) ──
-  { id:19, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"AI Workforce Specialist",                          city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://careers.microsoft.com/v2/global/en/locations/dublin.html" },
-  { id:20, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"Data Centre Inventory & Asset Technician",         city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://careers.microsoft.com/v2/global/en/locations/dublin.html" },
-  { id:21, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"Business Analyst (Technology Consulting)",         city:"Dublin",      fn:"Consulting",              industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://careers.microsoft.com/v2/global/en/locations/dublin.html" },
+  { id:14, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"AI Workforce Specialist",                          city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://jobs.careers.microsoft.com/global/en/search?lc=Dublin,+Ireland&pg=1&pgSz=20&o=Relevance&flt=true&l=en_us" },
+  { id:15, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"Data Centre Inventory & Asset Technician",         city:"Dublin",      fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://jobs.careers.microsoft.com/global/en/search?lc=Dublin,+Ireland&pg=1&pgSz=20&o=Relevance&flt=true&l=en_us" },
+  { id:16, company:"Microsoft Ireland", logo:"Ms", color:"#00A4EF", title:"Business Analyst (Technology Consulting)",         city:"Dublin",      fn:"Consulting",              industry:"Technology",         salary:"Competitive",       permits:62,  url:"https://jobs.careers.microsoft.com/global/en/search?lc=Dublin,+Ireland&pg=1&pgSz=20&o=Relevance&flt=true&l=en_us" },
 
   // ── INTEL IRELAND (53 permits) ──
-  { id:22, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"Mechanical Facilities Engineer (IRCS FFO)",        city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/job/leixlip/ircs-ffo-mechanical-facilities-engineer/41147/45338357168" },
-  { id:23, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"Facilities Mechanical Process Engineer",           city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/job/leixlip/facilities-mechanical-process-engineer/41147/48662568624" },
-  { id:24, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"All Ireland Engineering & Technology Roles",       city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/location/ireland-jobs/599/2963597/2/4" },
+  { id:17, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"Business HR Partner",                              city:"Leixlip",     fn:"HR & Admin",              industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/job/leixlip/business-hr-partner/41147/72965324512" },
+  { id:18, company:"Intel Ireland",     logo:"In", color:"#0071C5", title:"Engineering Management Roles – Leixlip",          city:"Leixlip",     fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:53,  url:"https://jobs.intel.com/en/employment/leixlip-leinster-ireland-engineering-management-jobs/599/8451552/2963597-7521314-2963435-2962974/4" },
 
   // ── QT TECHNOLOGIES / QUALCOMM (84 permits) ──
-  { id:25, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"GPU Design Engineer",                     city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
-  { id:26, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"Machine Learning Engineer",               city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
-  { id:27, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"Embedded Software Engineer",              city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
+  { id:19, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"GPU Design Engineer",                     city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
+  { id:20, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"Machine Learning Engineer",               city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
+  { id:21, company:"QT Technologies (Qualcomm)", logo:"QT", color:"#3253DC", title:"Embedded Software Engineer",              city:"Cork",        fn:"Engineering",             industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://ie.indeed.com/q-qt-technologies-ireland-limited-l-cork,-county-cork-jobs.html" },
 
   // ── ANALOG DEVICES (44 permits) ──
-  { id:28, company:"Analog Devices",    logo:"AD", color:"#CC0000", title:"Digital Design Engineer – Isolated Power",         city:"Limerick",    fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:44,  url:"https://www.analog.com/en/careers/career-opportunities.html" },
-  { id:29, company:"Analog Devices",    logo:"AD", color:"#CC0000", title:"Senior Lab & Engineering Services Technician",     city:"Dublin",      fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:44,  url:"https://www.analog.com/en/careers/career-opportunities.html" },
+  { id:22, company:"Analog Devices",    logo:"AD", color:"#CC0000", title:"Applications Engineer",                            city:"Limerick",    fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:44,  url:"https://careers.analog.com/job/ANLGUS8925/Applications-Engineer" },
+  { id:23, company:"Analog Devices",    logo:"AD", color:"#CC0000", title:"Graduate Equipment Sustaining Engineer",           city:"Limerick",    fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:44,  url:"https://careers.analog.com/job/ANLGUS8310/Graduate-Equipment-Sustaining-Engineer" },
 
   // ── ACCENTURE (91 permits) ──
-  { id:30, company:"Accenture Ireland", logo:"Ac", color:"#A100FF", title:"Technology Consulting Roles – Dublin",             city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:91,  url:"https://www.accenture.com/ie-en/careers/jobsearch" },
-  { id:31, company:"Accenture Ireland", logo:"Ac", color:"#A100FF", title:"Decision Science Manager",                         city:"Dublin",      fn:"Data & Analytics",        industry:"Financial Services",  salary:"Competitive",       permits:91,  url:"https://www.accenture.com/ie-en/careers/jobdetails?id=R00234733_en" },
+  { id:24, company:"Accenture Ireland", logo:"Ac", color:"#A100FF", title:"Technology Consulting Roles – Dublin",             city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:91,  url:"https://www.accenture.com/ie-en/careers/jobsearch" },
+  { id:25, company:"Accenture Ireland", logo:"Ac", color:"#A100FF", title:"AI & Data Scientist",                              city:"Dublin",      fn:"Data & Analytics",        industry:"Financial Services",  salary:"Competitive",       permits:91,  url:"https://www.accenture.com/ie-en/careers/jobdetails?id=00899744_en" },
 
   // ── TATA CONSULTANCY SERVICES (84 permits) ──
-  { id:32, company:"Tata Consultancy Services", logo:"TC", color:"#003B6F", title:"IT Consulting & Technology Roles – Ireland", city:"Dublin",    fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://www.tcs.com/careers/ireland" },
+  { id:26, company:"Tata Consultancy Services", logo:"TC", color:"#003B6F", title:"IT Consulting & Technology Roles – Ireland", city:"Dublin",   fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:84,  url:"https://www.tcs.com/careers/ireland" },
 
   // ── DELOITTE IRELAND (45 permits) ──
-  { id:33, company:"Deloitte Ireland",  logo:"D",  color:"#86BC25", title:"Technology & Consulting Roles – Ireland",          city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:45,  url:"https://www.deloitte.com/ie/en/careers.html" },
+  { id:27, company:"Deloitte Ireland",  logo:"D",  color:"#86BC25", title:"Salesforce Developer / Solution Engineer",         city:"Dublin",      fn:"IT & Software",           industry:"Financial Services",  salary:"Competitive",       permits:45,  url:"https://jobs2.deloitte.com/ie/en/job/DELOA003XIRELAND179080ENIE/Consulting-Deloitte-Digital-Salesforce-Developer-Solution-Engineer-Senior-Solution-Engineer" },
+  { id:28, company:"Deloitte Ireland",  logo:"D",  color:"#86BC25", title:"Digital Business Analyst – Senior Consultant",     city:"Dublin",      fn:"Consulting",              industry:"Financial Services",  salary:"Competitive",       permits:45,  url:"https://jobs2.deloitte.com/ie/en/job/DELOA003XIRELAND179084ENIE/Deloitte-Digital-Junior-Business-Analyst" },
+  { id:29, company:"Deloitte Ireland",  logo:"D",  color:"#86BC25", title:"Data Engineer – Consulting",                       city:"Dublin",      fn:"Data & Analytics",        industry:"Financial Services",  salary:"Competitive",       permits:45,  url:"https://jobs2.deloitte.com/ie/en/job/DELOA003XIRELAND179271ENIE/Consulting-Data-Engineer" },
 
   // ── GRANT THORNTON (59 permits) ──
-  { id:34, company:"Grant Thornton Ireland", logo:"GT", color:"#6D2077", title:"Audit, Tax & Advisory Roles",                city:"Dublin",      fn:"Finance & Accounting",    industry:"Financial Services",  salary:"Competitive",       permits:59,  url:"https://ehzq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/GrantThorntonIrelandExperiencedHires" },
+  { id:30, company:"Grant Thornton Ireland", logo:"GT", color:"#6D2077", title:"Audit, Tax & Advisory Roles",               city:"Dublin",      fn:"Finance & Accounting",    industry:"Financial Services",  salary:"Competitive",       permits:59,  url:"https://ehzq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/GrantThorntonIrelandExperiencedHires" },
 
   // ── INFOSYS (44 permits) ──
-  { id:35, company:"Infosys Ireland",   logo:"If", color:"#007CC3", title:"Lead – Human Resources",                           city:"Dublin",      fn:"HR & Admin",              industry:"Technology",         salary:"Competitive",       permits:44,  url:"https://digitalcareers.infosys.com/global-careers/company-job/description/reqid/141411BR" },
-  { id:36, company:"Infosys Ireland",   logo:"If", color:"#007CC3", title:"Principal Consultant – SAP S/4 Supply Chain",      city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:44,  url:"https://digitalcareers.infosys.com/infosys/global-careers?location=Ireland" },
+  { id:31, company:"Infosys Ireland",   logo:"If", color:"#007CC3", title:"Lead – Human Resources",                          city:"Dublin",      fn:"HR & Admin",              industry:"Technology",         salary:"Competitive",       permits:44,  url:"https://digitalcareers.infosys.com/global-careers/company-job/description/reqid/141411BR" },
+  { id:32, company:"Infosys Ireland",   logo:"If", color:"#007CC3", title:"Principal Consultant – SAP S/4 Supply Chain",     city:"Dublin",      fn:"IT & Software",           industry:"Technology",         salary:"Competitive",       permits:44,  url:"https://digitalcareers.infosys.com/infosys/global-careers?location=Ireland" },
 
   // ── CORK UNIVERSITY HOSPITAL (116 permits) ──
-  { id:37, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Dietitian – Clinical Specialist (×4 posts)", city:"Cork",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/dietitian-clinical-specialist-4-x-scas-cork-university-hospital-cork-univerrsity-maternity-hospital-cuhdt99280/" },
-  { id:38, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Senior Neurophysiologist",                   city:"Cork",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/cuhnr95238/" },
-  { id:39, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Staff Nurse – Theatre & Surgical Hub",       city:"Cork",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:116, url:"https://about.hse.ie/jobs/job-search/staff-nurse-theatre-and-surgical-hub-cork-university-cuhn93793-hospital/" },
-  { id:40, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Clinical Perfusionist Scientist",            city:"Cork",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/clinical-perfusionist-scientist-cork-university-hospital-cuhcp94364/" },
+  { id:33, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"Director of Nursing – Infection Control", city:"Cork",        fn:"Nursing",                 industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/director-of-nursing-1-assistant-infection-control-contract-cork-university-hospital-cuhn95260/" },
+  { id:34, company:"Cork University Hospital", logo:"CU", color:"#009F6B", title:"All Current Nursing & Clinical Roles",    city:"Cork",        fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:116, url:"https://about.hse.ie/jobs/job-search/?query=cork+university+hospital" },
 
   // ── GALWAY UNIVERSITY HOSPITAL (53 permits) ──
-  { id:41, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Pharmaceutical Technician",               city:"Galway",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:53,  url:"https://about.hse.ie/jobs/job-search/pharmaceutical-technician-teicneoir-cogais%C3%ADochta-staff-grade-galway-university-hospitals-and-roscommon-university-hospital-pt2026/" },
-  { id:42, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Staff Nurse – Children's Ward",           city:"Galway",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:53,  url:"https://about.hse.ie/jobs/job-search/staff-nurse-childrens-snchild26/" },
-  { id:43, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Medical Scientist (Biochemistry) – 2 posts", city:"Galway",  fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:53,  url:"https://www.saolta.ie/jobs" },
+  { id:35, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Director of Nursing 1 – Assistant",    city:"Galway",      fn:"Nursing",                 industry:"Healthcare",         salary:"HSE Pay Scale",     permits:53,  url:"https://about.hse.ie/jobs/job-search/director-of-nursing-1-assistant-stiurthoir-altranais-1-cuntoir-galway-university-hospitals-g12428/" },
+  { id:36, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Midwifery Clinical Placement Coordinator", city:"Galway", fn:"Nursing",                 industry:"Healthcare",         salary:"HSE Pay Scale",     permits:53,  url:"https://about.hse.ie/jobs/job-search/midwifery-clinical-placement-coordinator-comhordaitheoir-na-socruchan-cliniciuil-cnaimhseachas-galway-university-hospitals-g12463/" },
+  { id:37, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"Staff Nurse – Emergency Department",   city:"Galway",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:53,  url:"https://about.hse.ie/jobs/job-search/staff-nurse-emergency-department-snedguh26/" },
+  { id:38, company:"Galway University Hospital", logo:"GU", color:"#A0001C", title:"General Nurse – Graduate Programme",   city:"Galway",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€47k",        permits:53,  url:"https://about.hse.ie/jobs/job-search/general-nurse-newly-qualified-staff-nurse-mayo-university-hospital-roscommon-university-hospital-portiuncula-university-hospital-galway-university-hospitals-gsnguh2026/" },
 
   // ── UL HOSPITALS GROUP (81 permits) ──
-  { id:44, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Biochemist – Point of Care",                      city:"Limerick",    fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:81,  url:"https://about.hse.ie/jobs/job-search/biochemist-staff-grade-point-of-care-hsemw21726/" },
-  { id:45, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Cardiac Physiologist",                            city:"Limerick",    fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:81,  url:"https://about.hse.ie/jobs/job-search/cardiac-physiologist-staff-grade-hsemw21826/" },
-  { id:46, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Clinical Nurse Manager 2 – Colorectal Cancer",   city:"Limerick",    fn:"Nursing",                 industry:"Healthcare",         salary:"€52k–€62k",        permits:81,  url:"https://about.hse.ie/jobs/job-search/clinical-nurse-manager-2-colorectal-cancer-co-ordinator-hsemw22426/" },
+  { id:39, company:"UL Hospitals Group", logo:"UL", color:"#003087", title:"Current Nursing & Allied Health Roles",         city:"Limerick",    fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:81,  url:"https://about.hse.ie/jobs/job-search/?county=Limerick" },
 
   // ── OUR LADY OF LOURDES HOSPITAL, DROGHEDA (66 permits) ──
-  { id:47, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Registrar in Surgery – July 2026",      city:"Drogheda",    fn:"Medical",                 industry:"Healthcare",         salary:"NCHD €55k–€90k",   permits:66,  url:"https://about.hse.ie/jobs/job-search/registrar-in-surgery-july-2026-intake-ololregsur/" },
-  { id:48, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Senior House Officer – Medicine",        city:"Drogheda",    fn:"Medical",                 industry:"Healthcare",         salary:"NCHD €55k–€80k",   permits:66,  url:"https://about.hse.ie/jobs/job-search/senior-house-officer-in-medicine-ololmsho26/" },
-  { id:49, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Staff Nurse – General",                  city:"Drogheda",    fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:66,  url:"https://about.hse.ie/jobs/job-search/2135gsn425/" },
+  { id:40, company:"Our Lady of Lourdes Hospital", logo:"OL", color:"#1D75BB", title:"Current Clinical & Nursing Roles",   city:"Drogheda",    fn:"Nursing",                 industry:"Healthcare",         salary:"HSE Pay Scale",     permits:66,  url:"https://about.hse.ie/jobs/job-search/?query=our+lady+of+lourdes" },
 
   // ── UNIVERSITY HOSPITAL KERRY (63 permits) ──
-  { id:50, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Medical Scientist – Senior Grade",          city:"Tralee",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:63,  url:"https://about.hse.ie/jobs/job-search/medical-scientist-senior-university-hospital-kerry-uhkms98829/" },
-  { id:51, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Staff Nurse – Palliative Care Services",    city:"Tralee",      fn:"Nursing",                 industry:"Healthcare",         salary:"€32k–€56k",        permits:63,  url:"https://about.hse.ie/jobs/job-search/staff-nurse-general-kerry-specialist-palliative-care-services-uhkn94068/" },
-  { id:52, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Healthcare Assistant – Palliative Care",    city:"Tralee",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"€27k–€33k",        permits:63,  url:"https://about.hse.ie/jobs/job-search/healthcare-assistant-kerry-specialist-palliative-care-service-university-hospital-kerry-hcapc96344/" },
+  { id:41, company:"University Hospital Kerry", logo:"UK", color:"#008C45", title:"Current Nursing & Allied Health Roles",city:"Tralee",      fn:"Healthcare Sciences",     industry:"Healthcare",         salary:"HSE Pay Scale",     permits:63,  url:"https://about.hse.ie/jobs/job-search/?query=university+hospital+kerry" },
 
   // ── LETTERKENNY UNIVERSITY HOSPITAL (50 permits) ──
-  { id:53, company:"Letterkenny University Hospital", logo:"LU", color:"#0057A8", title:"Hospital Ambulance Liaison Supervisor (×2)", city:"Letterkenny", fn:"Healthcare Sciences", industry:"Healthcare",        salary:"HSE Pay Scale",     permits:50,  url:"https://about.hse.ie/jobs/job-search/hospital-ambulance-liaison-supervisor-nrs15380/" },
+  { id:42, company:"Letterkenny University Hospital", logo:"LU", color:"#0057A8", title:"Current Nursing & Clinical Roles",city:"Letterkenny", fn:"Nursing",                 industry:"Healthcare",         salary:"HSE Pay Scale",     permits:50,  url:"https://about.hse.ie/jobs/job-search/?county=Donegal" },
 
   // ── BUS ÉIREANN (63 permits) ──
-  { id:54, company:"Bus Éireann",        logo:"BE", color:"#E53012", title:"Full-Time Bus Driver – D Licence (Nationwide)",    city:"Nationwide",  fn:"Driving & Transport",     industry:"Transport",          salary:"€41,889–€48,497",  permits:63,  url:"https://careers.buseireann.ie/job/full-time-d-licence-bus-driver-nationwide" },
-  { id:55, company:"Bus Éireann",        logo:"BE", color:"#E53012", title:"Bus Driver – Galway",                              city:"Galway",      fn:"Driving & Transport",     industry:"Transport",          salary:"€41,889–€48,497",  permits:63,  url:"https://careers.buseireann.ie/job/bus-driver-galway" },
+  { id:43, company:"Bus Éireann",        logo:"BE", color:"#E53012", title:"Full-Time Bus Driver – D Licence (Nationwide)",   city:"Nationwide",  fn:"Driving & Transport",     industry:"Transport",          salary:"€41,889–€48,497",  permits:63,  url:"https://careers.buseireann.ie/job/full-time-d-licence-bus-driver-nationwide" },
+  { id:44, company:"Bus Éireann",        logo:"BE", color:"#E53012", title:"Bus Driver – Galway",                             city:"Galway",      fn:"Driving & Transport",     industry:"Transport",          salary:"€41,889–€48,497",  permits:63,  url:"https://careers.buseireann.ie/job/bus-driver-galway" },
 
   // ── DUBLIN BUS (103 permits) ──
-  { id:56, company:"Dublin Bus",         logo:"DB", color:"#1B478A", title:"Full-Time Bus Driver",                             city:"Dublin",      fn:"Driving & Transport",     industry:"Transport",          salary:"Competitive",       permits:103, url:"https://www.dublinbus.ie/careers" },
-  { id:57, company:"Dublin Bus",         logo:"DB", color:"#1B478A", title:"Heavy Vehicle Mechanic",                           city:"Dublin",      fn:"Engineering",             industry:"Transport",          salary:"Competitive",       permits:103, url:"https://www.dublinbus.ie/careers" },
+  { id:45, company:"Dublin Bus",         logo:"DB", color:"#1B478A", title:"Full-Time Bus Driver",                            city:"Dublin",      fn:"Driving & Transport",     industry:"Transport",          salary:"Competitive",       permits:103, url:"https://www.dublinbus.ie/careers" },
+  { id:46, company:"Dublin Bus",         logo:"DB", color:"#1B478A", title:"Heavy Vehicle Mechanic",                          city:"Dublin",      fn:"Engineering",             industry:"Transport",          salary:"Competitive",       permits:103, url:"https://www.dublinbus.ie/careers" },
 
   // ── ELI LILLY KINSALE (52 permits) ──
-  { id:58, company:"Eli Lilly Kinsale",  logo:"EL", color:"#D40000", title:"Manufacturing & Science Roles – Kinsale Campus",   city:"Kinsale",     fn:"Operations & Manufacturing", industry:"Pharmaceuticals",  salary:"Competitive",       permits:52,  url:"https://careers.lilly.com/location/kinsale-jobs/410/2963597-7521315-2965139-2963155/4" },
+  { id:47, company:"Eli Lilly Kinsale",  logo:"EL", color:"#D40000", title:"Manufacturing & Science Roles – Kinsale Campus",  city:"Kinsale",     fn:"Operations & Manufacturing", industry:"Pharmaceuticals", salary:"Competitive",       permits:52,  url:"https://careers.lilly.com/location/kinsale-jobs/410/2963597-7521315-2965139-2963155/4" },
 
   // ── MOWLAM HEALTHCARE (118 permits) ──
-  { id:59, company:"Mowlam Healthcare",  logo:"MH", color:"#6B2D8B", title:"Staff Nurse – Nursing Homes (Nationwide, 104 posts)", city:"Nationwide", fn:"Nursing",               industry:"Healthcare",         salary:"Competitive",       permits:118, url:"https://www.mowlamhealthcare.com/current-openings/" },
+  { id:48, company:"Mowlam Healthcare",  logo:"MH", color:"#6B2D8B", title:"Staff Nurse – Nursing Homes (Nationwide)",        city:"Nationwide",  fn:"Nursing",                 industry:"Healthcare",         salary:"Competitive",       permits:118, url:"https://www.mowlamhealthcare.com/current-openings/" },
 
   // ── DAWN MEATS (287 permits) ──
-  { id:60, company:"Dawn Meats",         logo:"DM", color:"#7B1C1C", title:"General Operative / Boner / Butcher",              city:"Nationwide",  fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",      permits:287, url:"https://www.dawnmeats.com/careers/current-opportunities/" },
+  { id:49, company:"Dawn Meats",         logo:"DM", color:"#7B1C1C", title:"General Operative / Boner / Butcher",             city:"Nationwide",  fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",     permits:287, url:"https://www.dawnmeats.com/careers/current-opportunities/" },
 
   // ── ROSDERRA IRISH MEATS (228 permits) ──
-  { id:61, company:"Rosderra Irish Meats", logo:"RM", color:"#A52A2A", title:"General Operative / Boner / Butcher",            city:"Edenderry",   fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",      permits:228, url:"http://rosderra.ie/vacancy/" },
+  { id:50, company:"Rosderra Irish Meats", logo:"RM", color:"#A52A2A", title:"General Operative / Boner / Butcher",           city:"Edenderry",   fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",     permits:228, url:"http://rosderra.ie/vacancy/" },
 
   // ── CIRCET NETWORKS (81 permits) ──
-  { id:62, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Telecommunications Engineer",                      city:"Dublin",      fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/jobs/engineering" },
-  { id:63, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Network Planner – Letterkenny (12-month FTC)",     city:"Letterkenny", fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/jobs" },
+  { id:51, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Telecommunications Engineer",                     city:"Dublin",      fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/jobs/engineering" },
+  { id:52, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Workflow Coordinator (×2)",                       city:"Dublin",      fn:"Operations & Manufacturing", industry:"Engineering",       salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/job/workflow-coordinator-x-2-5821063" },
+  { id:53, company:"Circet Networks",    logo:"CN", color:"#E65C00", title:"Network Planner – Letterkenny (12-month FTC)",    city:"Letterkenny", fn:"Engineering",             industry:"Engineering",        salary:"Competitive",       permits:81,  url:"https://careers.circet.ie/jobs" },
 
   // ── REDWOOD EXTENDED CARE (175 permits) ──
-  { id:64, company:"Redwood Extended Care", logo:"RE", color:"#8B0000", title:"Staff Registered Nurse",                        city:"Meath",       fn:"Nursing",                 industry:"Healthcare",         salary:"Competitive",       permits:175, url:"https://ie.linkedin.com/jobs/view/staff-registered-nurse-at-redwood-extended-care-facility-ltd-4095411871" },
+  { id:54, company:"Redwood Extended Care", logo:"RE", color:"#8B0000", title:"Staff Registered Nurse",                      city:"Meath",       fn:"Nursing",                 industry:"Healthcare",         salary:"Competitive",       permits:175, url:"https://www.redwoodcare.ie/vacancies" },
 
   // ── INISCARE (99 permits) ──
-  { id:65, company:"InisCare",           logo:"IC", color:"#2E7D32", title:"Healthcare Assistant – Home Care (Dublin)",        city:"Dublin",      fn:"Social Care",             industry:"Healthcare",         salary:"Competitive",       permits:99,  url:"https://iniscare.ie/new-job/" },
+  { id:55, company:"InisCare",           logo:"IC", color:"#2E7D32", title:"Healthcare Assistant – Home Care (Dublin)",       city:"Dublin",      fn:"Social Care",             industry:"Healthcare",         salary:"Competitive",       permits:99,  url:"https://iniscare.ie/new-job/" },
+
+  // ── TRINITY CARE / COSTERN (150 permits) ──
+  { id:56, company:"Trinity Care (Costern)", logo:"TC", color:"#7B2D8B", title:"Staff Nurse – Nursing Home",                 city:"Dublin",      fn:"Nursing",                 industry:"Healthcare",         salary:"Competitive",       permits:150, url:"https://www.trinitycare.ie/careers/all-jobs" },
+  { id:57, company:"Trinity Care (Costern)", logo:"TC", color:"#7B2D8B", title:"Healthcare Assistant",                       city:"Dublin",      fn:"Social Care",             industry:"Healthcare",         salary:"Competitive",       permits:150, url:"https://www.trinitycare.ie/careers/all-jobs" },
+
+  // ── APPLUS / NCTS IRELAND (125 permits) ──
+  { id:58, company:"Applus / NCTS Ireland", logo:"AP", color:"#003087", title:"Motor Mechanic – Vehicle Inspector (Nationwide)", city:"Nationwide", fn:"Engineering",           industry:"Engineering",        salary:"Competitive",       permits:125, url:"https://www.ncts.ie/about-us/about-a-career-with-applus/" },
+
+  // ── RESILIENCE HEALTHCARE (117 permits) ──
+  { id:59, company:"Resilience Healthcare", logo:"RH", color:"#E8630A", title:"Community Nurse – Advanced Care (Nationwide)", city:"Nationwide",  fn:"Nursing",                industry:"Healthcare",         salary:"€33,530–€36,004",  permits:117, url:"https://resilience.ie/jobs/advanced-community-care-jobs/nursing-jobs-resilience-why-us-earn-up-to-e50k/" },
+
+  // ── ABP IRELAND / ANGLO BEEF PROCESSORS (111 permits) ──
+  { id:60, company:"ABP Ireland (Anglo Beef)", logo:"AB", color:"#8B0000", title:"General Operative – Beef Processing",      city:"Nationwide",  fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",      permits:111, url:"https://abpfoodgroup.com/careers/" },
+
+  // ── ALLPRO SECURITY SERVICES (100 permits) ──
+  { id:61, company:"Allpro Security Services", logo:"AS", color:"#1A1A1A", title:"Security Officer / Guard (Nationwide)",    city:"Nationwide",  fn:"Security & Safety",       industry:"Security",           salary:"Competitive",       permits:100, url:"http://allpro.ie/security-services/" },
+
+  // ── KEL-TECH ENGINEERING WATERFORD (69 permits) ──
+  { id:62, company:"Kel-Tech Engineering",  logo:"KT", color:"#FF6600", title:"General Operative – Sheet Metal & Fabrication", city:"Waterford",  fn:"Operations & Manufacturing", industry:"Engineering",       salary:"Competitive",       permits:69,  url:"https://keltech.ie/careers/" },
+
+  // ── KELLOR SERVICES (68 permits) ──
+  { id:63, company:"Kellor Services",       logo:"KS", color:"#555555", title:"Healthcare & Support Roles",                  city:"Nationwide",  fn:"Social Care",             industry:"Healthcare",         salary:"Competitive",       permits:68,  url:"https://ie.indeed.com/cmp/Kellor-Services" },
+
+  // ── PLATINUM HOME CARE (61 permits) ──
+  { id:64, company:"Platinum Home Care",    logo:"PH", color:"#B8860B", title:"Home Care Assistant / Carer",                 city:"Nationwide",  fn:"Social Care",             industry:"Healthcare",         salary:"€14–€16.50/hr",    permits:61,  url:"https://www.platinumhomecare.ie/job-openings" },
+
+  // ── NOLAN TRANSPORT / NT R&D LOGISTICS (55 permits) ──
+  { id:65, company:"Nolan Transport (NT R&D)", logo:"NT", color:"#003366", title:"HGV Driver – Ireland to Europe Routes",     city:"Wexford",     fn:"Driving & Transport",     industry:"Transport",          salary:"€34,000",          permits:55,  url:"https://ie.indeed.com/q-nolan-transport-l-wexford-jobs.html" },
+
+  // ── SILVER STREAM HEALTHCARE (54 permits) ──
+  { id:66, company:"Silver Stream Healthcare", logo:"SS", color:"#4A9ACA", title:"Nursing & Care Home Roles",                city:"Nationwide",  fn:"Nursing",                 industry:"Healthcare",         salary:"Competitive",       permits:54,  url:"https://silverstream.ie/current-vacancies/" },
+
+  // ── STAUNTON FOODS (53 permits) ──
+  { id:67, company:"Staunton Foods",        logo:"SF", color:"#A52A2A", title:"General Operative – Food Processing",          city:"Cork",        fn:"Operations & Manufacturing", industry:"Food & Agriculture", salary:"Competitive",      permits:53,  url:"https://stauntonfoods.ie/our-company/recruitment/" },
+
+  // ── DANU HOME CARE (51 permits) ──
+  { id:68, company:"Danu Home Care",        logo:"DH", color:"#2E8B57", title:"Healthcare Assistant / Home Carer",            city:"Dublin",      fn:"Social Care",             industry:"Healthcare",         salary:"Competitive",       permits:51,  url:"https://danuhomecare.ie/carers/" },
 ];
 
 function renderJobs() {
